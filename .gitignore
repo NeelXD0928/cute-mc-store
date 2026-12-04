@@ -12,5 +12,9 @@ public/uploads/*
 !public/uploads/.gitkeep
 npm-debug.log*
 *.tsbuildinfo
+# Local helper scripts and their output
+.kiro-*
+run.txt
+gitpush.txt
 *.log
 .DS_Store
