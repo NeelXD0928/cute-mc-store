@@ -87,6 +87,9 @@ npm run build
 npm run start
 ```
 
+### Image Storage
+All uploads (logo, banner, item images, icons, QR code, payment screenshots) go through `src/lib/image-storage.ts`. Supported formats are PNG, JPG, WEBP, GIF, AVIF, SVG and ICO, up to 4 MB each. Files are saved in the `StoredImage` database table and served from `/api/uploads/<file>`. If a Vercel Blob store is connected, they go to Blob instead.
+
 ### Database
 The app uses PostgreSQL. SQLite does not work on Vercel because the filesystem is read-only and resets between requests. Set `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (direct) in `.env`. A free Neon database works for both local and production.
 
@@ -97,6 +100,6 @@ The app uses PostgreSQL. SQLite does not work on Vercel because the filesystem i
 1. Push this folder to a GitHub repository, then import it at https://vercel.com/new. Vercel detects Next.js and uses `vercel.json`.
 2. In the project, open **Storage** and add:
    - **Neon (Postgres)**. This sets `DATABASE_URL` and `DATABASE_URL_UNPOOLED`.
-   - **Blob**. This sets `BLOB_READ_WRITE_TOKEN` for image uploads.
+   - **Blob** (optional). Without it, uploaded images are stored in the database, which works with no setup. With it, Vercel sets `BLOB_READ_WRITE_TOKEN` and uploads go to Blob.
 3. In **Settings → Environment Variables**, add `ADMIN_PASSWORD`, `SESSION_SECRET` (32+ random characters, required), and the `SMTP_*` values from `.env.example`.
 4. Redeploy. Each build runs `prisma db push`, which creates or updates the tables. It stops the build instead of deleting data if a schema change would lose data. The store seeds default content on the first page load.

@@ -33,7 +33,7 @@ export function ItemDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink-900/40 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
@@ -44,13 +44,13 @@ export function ItemDetailModal({
           type="button"
           onClick={onClose}
           aria-label="Close item details"
-          className="absolute right-4 top-4 z-10 rounded-lg bg-white/80 p-1.5 text-ink-700 transition hover:bg-pink-200 hover:text-ink-900"
+          className="absolute right-4 top-4 z-10 rounded-lg bg-surface-900/80 p-1.5 text-ink-700 transition hover:bg-tint-200 hover:text-ink-900"
         >
           <X className="h-5 w-5" />
         </button>
 
-        <div className="flex flex-col items-center gap-4 border-b border-pink-200 bg-gradient-to-b from-surface-800/80 to-surface-950/60 p-6 sm:flex-row sm:items-start">
-          <div className="relative flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl border border-pink-200 bg-surface-950/90 p-3">
+        <div className="flex flex-col items-center gap-4 border-b border-line bg-gradient-to-b from-surface-800/80 to-surface-950/60 p-6 sm:flex-row sm:items-start">
+          <div className="relative flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl border border-line bg-surface-950/90 p-3">
             <img
               src={item.imageUrl}
               alt={item.title}
@@ -60,7 +60,7 @@ export function ItemDetailModal({
           <div className="min-w-0 flex-1 text-center sm:text-left">
             <div className="mb-1.5 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
               {sectionName && (
-                <span className="rounded-full bg-pink-100 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-ink-800">
+                <span className="rounded-full bg-tint-100 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-ink-800">
                   {sectionName}
                 </span>
               )}
@@ -71,7 +71,7 @@ export function ItemDetailModal({
                 </span>
               )}
               {hasDiscount && discountPct > 0 && (
-                <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-600">
+                <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-400">
                   {discountPct}% OFF
                 </span>
               )}
@@ -112,11 +112,11 @@ export function ItemDetailModal({
           </ul>
         </div>
 
-        <div className="flex items-center justify-end gap-3 border-t border-pink-200 bg-surface-950/70 px-6 py-4">
+        <div className="flex items-center justify-end gap-3 border-t border-line bg-surface-950/70 px-6 py-4">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl border border-pink-200 px-4 py-2.5 text-sm font-semibold text-ink-700 transition hover:bg-pink-50 hover:text-ink-900"
+            className="rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-ink-700 transition hover:bg-tint-50 hover:text-ink-900"
           >
             Close
           </button>
@@ -126,7 +126,7 @@ export function ItemDetailModal({
               onClose();
               onAddToCart(item, sectionName);
             }}
-            className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-110"
+            className="inline-flex items-center gap-2 rounded-xl btn-gradient px-5 py-2.5 text-sm font-bold text-surface-950 transition"
           >
             <ShoppingCart className="h-4 w-4" />
             Add to Cart

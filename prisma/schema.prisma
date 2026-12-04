@@ -127,6 +127,16 @@ model Order {
   updatedAt      DateTime    @updatedAt
 }
 
+// Uploaded images and icons, used when no Vercel Blob store is connected.
+// id is the file name, e.g. "3f2b...c1.png", served at /api/uploads/<id>.
+model StoredImage {
+  id          String   @id
+  contentType String
+  size        Int
+  data        Bytes
+  createdAt   DateTime @default(now())
+}
+
 model OrderItem {
   id        String  @id @default(cuid())
   orderId   String

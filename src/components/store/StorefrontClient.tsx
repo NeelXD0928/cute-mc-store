@@ -132,7 +132,7 @@ export function StorefrontClient({
               <img
                 src={sec.imageUrl}
                 alt={sec.title}
-                className="h-24 w-24 rounded-2xl border border-pink-200 bg-surface-950 object-cover"
+                className="h-24 w-24 rounded-2xl border border-line bg-surface-950 object-cover"
               />
             )}
             {sec.buttonText && sec.buttonUrl && (
@@ -144,7 +144,7 @@ export function StorefrontClient({
                     ? "noopener noreferrer"
                     : undefined
                 }
-                className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-white transition hover:brightness-110"
+                className="inline-flex items-center gap-2 rounded-xl btn-gradient px-5 py-3 text-sm font-bold text-surface-950 transition"
               >
                 <span>{sec.buttonText}</span>
                 <ExternalLink className="h-4 w-4" />
@@ -167,12 +167,12 @@ export function StorefrontClient({
     return (
       <article
         key={item.id}
-        className="glass-card group relative flex flex-col overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl hover:shadow-pink-200/70"
+        className="glass-card group relative flex flex-col overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl hover:shadow-accent/25"
       >
         <div className="relative flex h-44 items-center justify-center overflow-hidden bg-gradient-to-b from-surface-800/60 to-surface-950/70 p-6">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgb(var(--accent-rgb)/0.12),transparent_65%)] opacity-0 transition duration-300 group-hover:opacity-100" />
           {hasDiscount && discountPct > 0 && (
-            <span className="absolute left-3 top-3 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-600 ring-1 ring-emerald-500/30">
+            <span className="absolute left-3 top-3 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-400 ring-1 ring-emerald-500/30">
               -{discountPct}%
             </span>
           )}
@@ -224,7 +224,7 @@ export function StorefrontClient({
             <button
               type="button"
               onClick={() => setSelectedItem({ item, sectionName })}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-pink-200 bg-pink-50 px-3 py-2.5 text-xs font-semibold text-ink-800 transition hover:bg-pink-100 hover:text-ink-900"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-tint-50 px-3 py-2.5 text-xs font-semibold text-ink-800 transition hover:bg-tint-100 hover:text-ink-900"
             >
               <Eye className="h-3.5 w-3.5" />
               View Details
@@ -232,7 +232,7 @@ export function StorefrontClient({
             <button
               type="button"
               onClick={() => addToCart(item, sectionName)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-accent px-3 py-2.5 text-xs font-bold text-white transition hover:brightness-110"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl btn-gradient px-3 py-2.5 text-xs font-bold text-surface-950 transition"
             >
               <ShoppingCart className="h-3.5 w-3.5" />
               Add to Cart
@@ -249,7 +249,7 @@ export function StorefrontClient({
 
       <main className="flex-1">
         {/* Hero Banner */}
-        <section className="relative overflow-hidden border-b border-pink-200">
+        <section className="relative overflow-hidden border-b border-line">
           <div
             className="absolute inset-0 bg-cover bg-center opacity-35"
             style={{ backgroundImage: `url('${settings.heroBannerUrl}')` }}
@@ -264,7 +264,7 @@ export function StorefrontClient({
                   <img
                     src={settings.logoUrl}
                     alt={settings.siteName}
-                    className="h-16 w-16 animate-float rounded-2xl border border-pink-300 bg-surface-900/90 object-contain p-2 shadow-xl sm:h-20 sm:w-20"
+                    className="neon-border h-16 w-16 animate-float rounded-2xl border bg-surface-900/90 object-contain p-2 shadow-xl sm:h-20 sm:w-20"
                   />
                   <div>
                     {settings.heroBadge && (
@@ -289,7 +289,7 @@ export function StorefrontClient({
                 <div className="mt-7 flex flex-wrap items-center gap-3">
                   <a
                     href="#store-catalog"
-                    className="accent-glow inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-bold text-white transition hover:brightness-110"
+                    className="accent-glow inline-flex items-center gap-2 rounded-xl btn-gradient px-6 py-3.5 text-sm font-bold text-surface-950 transition"
                   >
                     <LayoutGrid className="h-4 w-4" />
                     {settings.heroCtaText || "Browse Store"}
@@ -299,9 +299,9 @@ export function StorefrontClient({
                       href={settings.discordUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl border border-pink-300 bg-pink-50 px-5 py-3.5 text-sm font-semibold text-ink-900 backdrop-blur transition hover:border-indigo-400/50 hover:bg-indigo-500/15"
+                      className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-tint-50 px-5 py-3.5 text-sm font-semibold text-ink-900 backdrop-blur transition hover:border-indigo-400/50 hover:bg-indigo-500/15"
                     >
-                      <MessageSquare className="h-4 w-4 text-indigo-500" />
+                      <MessageSquare className="h-4 w-4 text-indigo-400" />
                       Join Discord
                     </a>
                   )}
@@ -316,13 +316,13 @@ export function StorefrontClient({
                       <Server className="h-4 w-4 text-accent" />
                       Connect &amp; Play
                     </div>
-                    <div className="inline-flex rounded-lg bg-surface-950/90 p-1 ring-1 ring-pink-200">
+                    <div className="inline-flex rounded-lg bg-surface-950/90 p-1 ring-1 ring-line">
                       <button
                         type="button"
                         onClick={() => setIpMode("java")}
                         className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
                           ipMode === "java"
-                            ? "bg-accent text-white"
+                            ? "btn-gradient text-surface-950"
                             : "text-ink-600 hover:text-ink-900"
                         }`}
                       >
@@ -333,7 +333,7 @@ export function StorefrontClient({
                         onClick={() => setIpMode("bedrock")}
                         className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
                           ipMode === "bedrock"
-                            ? "bg-accent text-white"
+                            ? "btn-gradient text-surface-950"
                             : "text-ink-600 hover:text-ink-900"
                         }`}
                       >
@@ -345,7 +345,7 @@ export function StorefrontClient({
                   <button
                     type="button"
                     onClick={handleCopyIp}
-                    className="group flex w-full items-center justify-between gap-3 rounded-xl border border-pink-200 bg-surface-950/90 px-4 py-3.5 text-left transition hover:border-accent/50"
+                    className="group flex w-full items-center justify-between gap-3 rounded-xl border border-line bg-surface-950/90 px-4 py-3.5 text-left transition hover:border-accent/50"
                   >
                     <div className="min-w-0">
                       <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-600">
@@ -373,7 +373,7 @@ export function StorefrontClient({
                   </button>
 
                   <div className="mt-4 grid grid-cols-2 gap-3 text-xs text-ink-600">
-                    <div className="rounded-xl border border-pink-100 bg-white/[0.02] p-3">
+                    <div className="rounded-xl border border-line-soft bg-white/[0.02] p-3">
                       <div className="font-semibold text-ink-800">
                         Java Port
                       </div>
@@ -381,7 +381,7 @@ export function StorefrontClient({
                         {settings.javaPort || "25565"}
                       </div>
                     </div>
-                    <div className="rounded-xl border border-pink-100 bg-white/[0.02] p-3">
+                    <div className="rounded-xl border border-line-soft bg-white/[0.02] p-3">
                       <div className="font-semibold text-ink-800">
                         Bedrock Port
                       </div>
@@ -444,8 +444,8 @@ export function StorefrontClient({
                     onClick={() => setActiveCategory("all")}
                     className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
                       activeCategory === "all"
-                        ? "bg-accent text-white"
-                        : "text-ink-700 hover:bg-pink-50 hover:text-ink-900"
+                        ? "btn-gradient text-surface-950"
+                        : "text-ink-700 hover:bg-tint-50 hover:text-ink-900"
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
@@ -455,7 +455,7 @@ export function StorefrontClient({
                     <span
                       className={`text-xs ${
                         activeCategory === "all"
-                          ? "text-white/80"
+                          ? "text-surface-950/70"
                           : "text-ink-500"
                       }`}
                     >
@@ -469,8 +469,8 @@ export function StorefrontClient({
                       onClick={() => setActiveCategory(sec.id)}
                       className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
                         activeCategory === sec.id
-                          ? "bg-accent text-white"
-                          : "text-ink-700 hover:bg-pink-50 hover:text-ink-900"
+                          ? "btn-gradient text-surface-950"
+                          : "text-ink-700 hover:bg-tint-50 hover:text-ink-900"
                       }`}
                     >
                       <span className="flex items-center gap-2.5 truncate">
@@ -480,7 +480,7 @@ export function StorefrontClient({
                       <span
                         className={`text-xs ${
                           activeCategory === sec.id
-                            ? "text-white/80"
+                            ? "text-surface-950/70"
                             : "text-ink-500"
                         }`}
                       >
@@ -502,8 +502,8 @@ export function StorefrontClient({
                     onClick={() => setActiveCategory("all")}
                     className={`shrink-0 rounded-xl px-4 py-2 text-xs font-bold transition ${
                       activeCategory === "all"
-                        ? "bg-accent text-white"
-                        : "border border-pink-200 bg-surface-900 text-ink-700"
+                        ? "btn-gradient text-surface-950"
+                        : "border border-line bg-surface-900 text-ink-700"
                     }`}
                   >
                     All
@@ -515,8 +515,8 @@ export function StorefrontClient({
                       onClick={() => setActiveCategory(sec.id)}
                       className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
                         activeCategory === sec.id
-                          ? "bg-accent text-white"
-                          : "border border-pink-200 bg-surface-900 text-ink-700"
+                          ? "btn-gradient text-surface-950"
+                          : "border border-line bg-surface-900 text-ink-700"
                       }`}
                     >
                       <SectionIcon name={sec.icon} className="h-3.5 w-3.5" />
@@ -532,7 +532,7 @@ export function StorefrontClient({
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search ranks, keys, coins..."
-                    className="w-full rounded-xl border border-pink-200 bg-surface-900/90 py-2.5 pl-10 pr-4 text-sm text-ink-900 placeholder-ink-400 outline-none transition focus:border-accent"
+                    className="w-full rounded-xl border border-line bg-surface-900/90 py-2.5 pl-10 pr-4 text-sm text-ink-900 placeholder-ink-400 outline-none transition focus:border-accent"
                   />
                 </div>
               </div>
@@ -549,7 +549,7 @@ export function StorefrontClient({
               ) : (
                 filteredSections.map((sec) => (
                   <div key={sec.id} className="space-y-4">
-                    <div className="flex items-center gap-3 border-b border-pink-200 pb-3">
+                    <div className="flex items-center gap-3 border-b border-line pb-3">
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/15 text-accent">
                         <SectionIcon name={sec.icon} className="h-5 w-5" />
                       </div>
@@ -588,7 +588,7 @@ export function StorefrontClient({
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-pink-200 bg-surface-950/90 py-10">
+      <footer className="border-t border-line bg-surface-950/90 py-10">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2.5">
@@ -613,14 +613,14 @@ export function StorefrontClient({
                 href={settings.discordUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-xl border border-pink-200 bg-pink-50 px-4 py-2 text-ink-700 transition hover:text-ink-900"
+                className="rounded-xl border border-line bg-tint-50 px-4 py-2 text-ink-700 transition hover:text-ink-900"
               >
                 Discord Community
               </a>
             )}
             <Link
               href="/cpanel"
-              className="rounded-xl border border-pink-200 bg-pink-50 px-4 py-2 text-ink-600 transition hover:border-accent/40 hover:text-accent"
+              className="rounded-xl border border-line bg-tint-50 px-4 py-2 text-ink-600 transition hover:border-accent/40 hover:text-accent"
             >
               Admin CPanel
             </Link>

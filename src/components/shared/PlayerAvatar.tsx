@@ -34,7 +34,7 @@ export function PlayerAvatar({
       height={size}
       onError={() => setErrored(true)}
       style={{ width: size, height: size }}
-      className={`pixelated shrink-0 rounded-lg bg-surface-800 object-cover ring-1 ring-pink-200 ${className}`}
+      className={`pixelated shrink-0 rounded-lg bg-surface-800 object-cover ring-1 ring-line ${className}`}
     />
   );
 }

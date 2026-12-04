@@ -558,27 +558,27 @@ export function CPanelDashboard({
   const statusBadgeClass = (status: string) => {
     switch (status) {
       case "Delivered":
-        return "bg-emerald-500/20 text-emerald-600 ring-emerald-500/30";
+        return "bg-emerald-500/20 text-emerald-400 ring-emerald-500/30";
       case "Verified":
-        return "bg-sky-500/20 text-sky-600 ring-sky-500/30";
+        return "bg-sky-500/20 text-sky-400 ring-sky-500/30";
       case "Rejected":
-        return "bg-rose-500/20 text-rose-600 ring-rose-500/30";
+        return "bg-rose-500/20 text-rose-400 ring-rose-500/30";
       default:
-        return "bg-amber-500/20 text-amber-700 ring-amber-500/30";
+        return "bg-amber-500/20 text-amber-300 ring-amber-500/30";
     }
   };
 
   return (
     <div className="min-h-screen bg-surface-950 text-ink-800">
       {/* Top Bar */}
-      <header className="sticky top-0 z-40 border-b border-pink-200 bg-surface-950/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-line bg-surface-950/90 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             {settings?.logoUrl && (
               <img
                 src={settings.logoUrl}
                 alt="Logo"
-                className="h-9 w-9 rounded-xl border border-pink-200 bg-surface-900 object-contain p-1"
+                className="h-9 w-9 rounded-xl border border-line bg-surface-900 object-contain p-1"
               />
             )}
             <div>
@@ -595,7 +595,7 @@ export function CPanelDashboard({
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-pink-200 bg-pink-50 px-3.5 py-2 text-xs font-semibold text-ink-800 transition hover:bg-pink-100 hover:text-ink-900"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-tint-50 px-3.5 py-2 text-xs font-semibold text-ink-800 transition hover:bg-tint-100 hover:text-ink-900"
             >
               <span>View Storefront</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -603,7 +603,7 @@ export function CPanelDashboard({
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-500/20"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs font-semibold text-rose-400 transition hover:bg-rose-500/20"
             >
               <LogOut className="h-3.5 w-3.5" />
               Lock CPanel
@@ -614,11 +614,11 @@ export function CPanelDashboard({
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-2xl border border-pink-300 bg-surface-900 px-4 py-3 text-sm font-semibold shadow-2xl">
+        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-2xl border border-line-strong bg-surface-900 px-4 py-3 text-sm font-semibold shadow-2xl">
           {toast.type === "success" ? (
-            <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+            <CheckCircle2 className="h-5 w-5 text-emerald-400" />
           ) : (
-            <AlertCircle className="h-5 w-5 text-rose-600" />
+            <AlertCircle className="h-5 w-5 text-rose-400" />
           )}
           <span>{toast.text}</span>
         </div>
@@ -634,8 +634,8 @@ export function CPanelDashboard({
               onClick={() => setActiveTab(tab.id)}
               className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition ${
                 activeTab === tab.id
-                  ? "bg-accent text-white shadow-lg"
-                  : "border border-pink-200 bg-surface-900/80 text-ink-700 hover:border-pink-300 hover:text-ink-900"
+                  ? "btn-gradient text-surface-950 shadow-lg"
+                  : "border border-line bg-surface-900/80 text-ink-700 hover:border-line-strong hover:text-ink-900"
               }`}
             >
               {tab.icon}
@@ -656,7 +656,7 @@ export function CPanelDashboard({
                 onSubmit={handleSaveSettings}
                 className="glass-panel space-y-6 rounded-2xl p-6 sm:p-8"
               >
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-pink-200 pb-4">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
                   <div>
                     <h2 className="font-display text-2xl font-bold text-ink-900">
                       Site &amp; Branding Settings
@@ -669,7 +669,7 @@ export function CPanelDashboard({
                   <button
                     type="submit"
                     disabled={saving}
-                    className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-xs font-bold text-white transition hover:brightness-110 disabled:opacity-60"
+                    className="inline-flex items-center gap-2 rounded-xl btn-gradient px-5 py-2.5 text-xs font-bold text-surface-950 transition disabled:opacity-60"
                   >
                     <Save className="h-4 w-4" />
                     {saving ? "Saving..." : "Save Branding"}
@@ -687,7 +687,7 @@ export function CPanelDashboard({
                       onChange={(e) =>
                         setSettings({ ...settings, siteName: e.target.value })
                       }
-                      className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                   </div>
                   <div>
@@ -704,7 +704,7 @@ export function CPanelDashboard({
                         })
                       }
                       placeholder="$ or ₹ or €"
-                      className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                   </div>
                 </div>
@@ -738,7 +738,7 @@ export function CPanelDashboard({
                       onChange={(e) =>
                         setSettings({ ...settings, serverIp: e.target.value })
                       }
-                      className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                   </div>
                   <div>
@@ -751,7 +751,7 @@ export function CPanelDashboard({
                       onChange={(e) =>
                         setSettings({ ...settings, javaPort: e.target.value })
                       }
-                      className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                   </div>
                   <div>
@@ -764,7 +764,7 @@ export function CPanelDashboard({
                       onChange={(e) =>
                         setSettings({ ...settings, bedrockIp: e.target.value })
                       }
-                      className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                   </div>
                   <div>
@@ -780,7 +780,7 @@ export function CPanelDashboard({
                           bedrockPort: e.target.value,
                         })
                       }
-                      className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                   </div>
                 </div>
@@ -796,7 +796,7 @@ export function CPanelDashboard({
                       onChange={(e) =>
                         setSettings({ ...settings, discordUrl: e.target.value })
                       }
-                      className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                   </div>
                   <div>
@@ -813,7 +813,7 @@ export function CPanelDashboard({
                             accentColor: e.target.value,
                           })
                         }
-                        className="h-10 w-12 cursor-pointer rounded-xl border border-pink-200 bg-surface-950 p-1"
+                        className="h-10 w-12 cursor-pointer rounded-xl border border-line bg-surface-950 p-1"
                       />
                       <input
                         type="text"
@@ -824,7 +824,7 @@ export function CPanelDashboard({
                             accentColor: e.target.value,
                           })
                         }
-                        className="w-32 rounded-xl border border-pink-200 bg-surface-950 px-3 py-2 font-mono text-sm text-ink-900 outline-none focus:border-accent"
+                        className="w-32 rounded-xl border border-line bg-surface-950 px-3 py-2 font-mono text-sm text-ink-900 outline-none focus:border-accent"
                       />
                       <div className="flex items-center gap-1.5">
                         {ACCENT_PRESETS.map((hex) => (
@@ -835,7 +835,7 @@ export function CPanelDashboard({
                               setSettings({ ...settings, accentColor: hex })
                             }
                             style={{ backgroundColor: hex }}
-                            className="h-6 w-6 rounded-full ring-2 ring-pink-300 transition hover:scale-110"
+                            className="h-6 w-6 rounded-full ring-2 ring-line-strong transition hover:scale-110"
                             aria-label={`Select color ${hex}`}
                           />
                         ))}
@@ -853,7 +853,7 @@ export function CPanelDashboard({
                   onSubmit={handleSaveSettings}
                   className="glass-panel space-y-6 rounded-2xl p-6 sm:p-8"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-pink-200 pb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
                     <div>
                       <h2 className="font-display text-2xl font-bold text-ink-900">
                         Word-by-Word Content &amp; Text Editor
@@ -866,7 +866,7 @@ export function CPanelDashboard({
                     <button
                       type="submit"
                       disabled={saving}
-                      className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-xs font-bold text-white transition hover:brightness-110"
+                      className="inline-flex items-center gap-2 rounded-xl btn-gradient px-5 py-2.5 text-xs font-bold text-surface-950 transition"
                     >
                       <Save className="h-4 w-4" />
                       {saving ? "Saving..." : "Save All Texts"}
@@ -874,7 +874,7 @@ export function CPanelDashboard({
                   </div>
 
                   {/* Announcement Bar */}
-                  <div className="space-y-3 rounded-2xl border border-pink-200 bg-surface-950/60 p-4">
+                  <div className="space-y-3 rounded-2xl border border-line bg-surface-950/60 p-4">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold uppercase tracking-wider text-accent">
                         Top Announcement Bar
@@ -905,7 +905,7 @@ export function CPanelDashboard({
                           })
                         }
                         placeholder="Badge (e.g. SEASON 4 LIVE)"
-                        className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                        className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                       />
                       <input
                         type="text"
@@ -917,13 +917,13 @@ export function CPanelDashboard({
                           })
                         }
                         placeholder="Announcement message"
-                        className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent md:col-span-2"
+                        className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent md:col-span-2"
                       />
                     </div>
                   </div>
 
                   {/* Hero Texts */}
-                  <div className="space-y-3 rounded-2xl border border-pink-200 bg-surface-950/60 p-4">
+                  <div className="space-y-3 rounded-2xl border border-line bg-surface-950/60 p-4">
                     <span className="block text-xs font-bold uppercase tracking-wider text-accent">
                       Hero Banner Copy
                     </span>
@@ -938,7 +938,7 @@ export function CPanelDashboard({
                           })
                         }
                         placeholder="Hero Badge"
-                        className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                        className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                       />
                       <input
                         type="text"
@@ -950,7 +950,7 @@ export function CPanelDashboard({
                           })
                         }
                         placeholder="Hero Main Title"
-                        className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                        className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                       />
                       <input
                         type="text"
@@ -962,7 +962,7 @@ export function CPanelDashboard({
                           })
                         }
                         placeholder="CTA Button Text"
-                        className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                        className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                       />
                     </div>
                     <textarea
@@ -975,7 +975,7 @@ export function CPanelDashboard({
                         })
                       }
                       placeholder="Hero Subtitle"
-                      className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                   </div>
 
@@ -994,7 +994,7 @@ export function CPanelDashboard({
                             navStoreLabel: e.target.value,
                           })
                         }
-                        className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3 py-2 text-sm text-ink-900 outline-none focus:border-accent"
+                        className="w-full rounded-xl border border-line bg-surface-950 px-3 py-2 text-sm text-ink-900 outline-none focus:border-accent"
                       />
                     </div>
                     <div>
@@ -1010,7 +1010,7 @@ export function CPanelDashboard({
                             navDiscordLabel: e.target.value,
                           })
                         }
-                        className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3 py-2 text-sm text-ink-900 outline-none focus:border-accent"
+                        className="w-full rounded-xl border border-line bg-surface-950 px-3 py-2 text-sm text-ink-900 outline-none focus:border-accent"
                       />
                     </div>
                     <div>
@@ -1026,7 +1026,7 @@ export function CPanelDashboard({
                             navLoginLabel: e.target.value,
                           })
                         }
-                        className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3 py-2 text-sm text-ink-900 outline-none focus:border-accent"
+                        className="w-full rounded-xl border border-line bg-surface-950 px-3 py-2 text-sm text-ink-900 outline-none focus:border-accent"
                       />
                     </div>
                     <div>
@@ -1042,7 +1042,7 @@ export function CPanelDashboard({
                             navCartLabel: e.target.value,
                           })
                         }
-                        className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3 py-2 text-sm text-ink-900 outline-none focus:border-accent"
+                        className="w-full rounded-xl border border-line bg-surface-950 px-3 py-2 text-sm text-ink-900 outline-none focus:border-accent"
                       />
                     </div>
                   </div>
@@ -1061,7 +1061,7 @@ export function CPanelDashboard({
                             featuredSectionTitle: e.target.value,
                           })
                         }
-                        className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                        className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                       />
                     </div>
                     <div>
@@ -1077,7 +1077,7 @@ export function CPanelDashboard({
                             featuredSectionSubtitle: e.target.value,
                           })
                         }
-                        className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                        className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                       />
                     </div>
                     <div>
@@ -1093,7 +1093,7 @@ export function CPanelDashboard({
                             footerText: e.target.value,
                           })
                         }
-                        className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                        className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                       />
                     </div>
                     <div>
@@ -1109,7 +1109,7 @@ export function CPanelDashboard({
                             footerDisclaimer: e.target.value,
                           })
                         }
-                        className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                        className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                       />
                     </div>
                   </div>
@@ -1129,7 +1129,7 @@ export function CPanelDashboard({
 
                   <form
                     onSubmit={handleCreateCustomSection}
-                    className="grid gap-3 rounded-2xl border border-pink-200 bg-surface-950/70 p-4 md:grid-cols-2"
+                    className="grid gap-3 rounded-2xl border border-line bg-surface-950/70 p-4 md:grid-cols-2"
                   >
                     <input
                       type="text"
@@ -1139,7 +1139,7 @@ export function CPanelDashboard({
                         setNewCustom({ ...newCustom, title: e.target.value })
                       }
                       placeholder="Section Title *"
-                      className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                     <input
                       type="text"
@@ -1148,7 +1148,7 @@ export function CPanelDashboard({
                         setNewCustom({ ...newCustom, subtitle: e.target.value })
                       }
                       placeholder="Subtitle"
-                      className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                     <input
                       type="text"
@@ -1160,7 +1160,7 @@ export function CPanelDashboard({
                         })
                       }
                       placeholder="Badge (e.g. EVENT)"
-                      className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                     <select
                       value={newCustom.placement}
@@ -1170,7 +1170,7 @@ export function CPanelDashboard({
                           placement: e.target.value,
                         })
                       }
-                      className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     >
                       <option value="before_store">Show Above Store</option>
                       <option value="after_store">Show Below Store</option>
@@ -1182,7 +1182,7 @@ export function CPanelDashboard({
                         setNewCustom({ ...newCustom, body: e.target.value })
                       }
                       placeholder="Body text..."
-                      className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent md:col-span-2"
+                      className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent md:col-span-2"
                     />
                     <input
                       type="text"
@@ -1194,7 +1194,7 @@ export function CPanelDashboard({
                         })
                       }
                       placeholder="Button Text (optional)"
-                      className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                     <input
                       type="text"
@@ -1206,7 +1206,7 @@ export function CPanelDashboard({
                         })
                       }
                       placeholder="Button URL (optional)"
-                      className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                     <div className="md:col-span-2">
                       <ImageUploadField
@@ -1221,7 +1221,7 @@ export function CPanelDashboard({
                     <div className="md:col-span-2">
                       <button
                         type="submit"
-                        className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-xs font-bold text-white transition hover:brightness-110"
+                        className="inline-flex items-center gap-2 rounded-xl btn-gradient px-5 py-2.5 text-xs font-bold text-surface-950 transition"
                       >
                         <Plus className="h-4 w-4" />
                         Add Custom Section
@@ -1233,7 +1233,7 @@ export function CPanelDashboard({
                     {customSections.map((cs) => (
                       <div
                         key={cs.id}
-                        className="flex flex-col justify-between gap-4 rounded-2xl border border-pink-200 bg-surface-950/60 p-4 sm:flex-row sm:items-center"
+                        className="flex flex-col justify-between gap-4 rounded-2xl border border-line bg-surface-950/60 p-4 sm:flex-row sm:items-center"
                       >
                         {editingCustom?.id === cs.id ? (
                           <div className="w-full space-y-3">
@@ -1247,7 +1247,7 @@ export function CPanelDashboard({
                                     title: e.target.value,
                                   })
                                 }
-                                className="rounded-xl border border-pink-200 bg-surface-900 px-3 py-2 text-sm text-ink-900"
+                                className="rounded-xl border border-line bg-surface-900 px-3 py-2 text-sm text-ink-900"
                               />
                               <input
                                 type="text"
@@ -1258,7 +1258,7 @@ export function CPanelDashboard({
                                     subtitle: e.target.value,
                                   })
                                 }
-                                className="rounded-xl border border-pink-200 bg-surface-900 px-3 py-2 text-sm text-ink-900"
+                                className="rounded-xl border border-line bg-surface-900 px-3 py-2 text-sm text-ink-900"
                               />
                               <input
                                 type="text"
@@ -1270,7 +1270,7 @@ export function CPanelDashboard({
                                   })
                                 }
                                 placeholder="Button text"
-                                className="rounded-xl border border-pink-200 bg-surface-900 px-3 py-2 text-sm text-ink-900"
+                                className="rounded-xl border border-line bg-surface-900 px-3 py-2 text-sm text-ink-900"
                               />
                               <input
                                 type="text"
@@ -1282,7 +1282,7 @@ export function CPanelDashboard({
                                   })
                                 }
                                 placeholder="Button URL"
-                                className="rounded-xl border border-pink-200 bg-surface-900 px-3 py-2 text-sm text-ink-900"
+                                className="rounded-xl border border-line bg-surface-900 px-3 py-2 text-sm text-ink-900"
                               />
                             </div>
                             <textarea
@@ -1294,7 +1294,7 @@ export function CPanelDashboard({
                                   body: e.target.value,
                                 })
                               }
-                              className="w-full rounded-xl border border-pink-200 bg-surface-900 px-3 py-2 text-sm text-ink-900"
+                              className="w-full rounded-xl border border-line bg-surface-900 px-3 py-2 text-sm text-ink-900"
                             />
                             <div className="flex gap-2">
                               <button
@@ -1302,14 +1302,14 @@ export function CPanelDashboard({
                                 onClick={() =>
                                   handleUpdateCustomSection(editingCustom)
                                 }
-                                className="rounded-xl bg-accent px-4 py-2 text-xs font-bold text-white"
+                                className="rounded-xl btn-gradient px-4 py-2 text-xs font-bold text-surface-950"
                               >
                                 Save
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setEditingCustom(null)}
-                                className="rounded-xl border border-pink-200 px-4 py-2 text-xs font-semibold text-ink-700"
+                                className="rounded-xl border border-line px-4 py-2 text-xs font-semibold text-ink-700"
                               >
                                 Cancel
                               </button>
@@ -1322,13 +1322,13 @@ export function CPanelDashboard({
                                 <span className="font-semibold text-ink-900">
                                   {cs.title}
                                 </span>
-                                <span className="rounded-full bg-pink-100 px-2 py-0.5 text-[10px] font-bold uppercase text-ink-700">
+                                <span className="rounded-full bg-tint-100 px-2 py-0.5 text-[10px] font-bold uppercase text-ink-700">
                                   {cs.placement === "before_store"
                                     ? "Above Store"
                                     : "Below Store"}
                                 </span>
                                 {!cs.isVisible && (
-                                  <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-700">
+                                  <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-300">
                                     Hidden
                                   </span>
                                 )}
@@ -1345,7 +1345,7 @@ export function CPanelDashboard({
                                     isVisible: !cs.isVisible,
                                   })
                                 }
-                                className="rounded-lg border border-pink-200 p-2 text-ink-700 hover:text-ink-900"
+                                className="rounded-lg border border-line p-2 text-ink-700 hover:text-ink-900"
                                 title="Toggle visibility"
                               >
                                 {cs.isVisible ? (
@@ -1357,14 +1357,14 @@ export function CPanelDashboard({
                               <button
                                 type="button"
                                 onClick={() => setEditingCustom(cs)}
-                                className="rounded-lg border border-pink-200 p-2 text-ink-700 hover:text-ink-900"
+                                className="rounded-lg border border-line p-2 text-ink-700 hover:text-ink-900"
                               >
                                 <Edit3 className="h-4 w-4" />
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleDeleteCustomSection(cs.id)}
-                                className="rounded-lg border border-rose-500/30 p-2 text-rose-600 hover:bg-rose-500/15"
+                                className="rounded-lg border border-rose-500/30 p-2 text-rose-400 hover:bg-rose-500/15"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -1393,7 +1393,7 @@ export function CPanelDashboard({
 
                 <form
                   onSubmit={handleCreateSection}
-                  className="grid gap-3 rounded-2xl border border-pink-200 bg-surface-950/70 p-4 md:grid-cols-4"
+                  className="grid gap-3 rounded-2xl border border-line bg-surface-950/70 p-4 md:grid-cols-4"
                 >
                   <input
                     type="text"
@@ -1403,7 +1403,7 @@ export function CPanelDashboard({
                       setNewSection({ ...newSection, name: e.target.value })
                     }
                     placeholder="Section Name (e.g. Ranks)"
-                    className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                    className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                   />
                   <input
                     type="text"
@@ -1415,7 +1415,7 @@ export function CPanelDashboard({
                       })
                     }
                     placeholder="Short description"
-                    className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent md:col-span-2"
+                    className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent md:col-span-2"
                   />
                   <div className="flex gap-2">
                     <select
@@ -1423,7 +1423,7 @@ export function CPanelDashboard({
                       onChange={(e) =>
                         setNewSection({ ...newSection, icon: e.target.value })
                       }
-                      className="flex-1 rounded-xl border border-pink-200 bg-surface-950 px-3 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="flex-1 rounded-xl border border-line bg-surface-950 px-3 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     >
                       {AVAILABLE_SECTION_ICONS.map((ic) => (
                         <option key={ic} value={ic}>
@@ -1433,7 +1433,7 @@ export function CPanelDashboard({
                     </select>
                     <button
                       type="submit"
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-accent px-4 py-2.5 text-xs font-bold text-white"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl btn-gradient px-4 py-2.5 text-xs font-bold text-surface-950"
                     >
                       <Plus className="h-4 w-4" />
                       Add
@@ -1445,7 +1445,7 @@ export function CPanelDashboard({
                   {sections.map((sec, idx) => (
                     <div
                       key={sec.id}
-                      className="flex flex-col justify-between gap-4 rounded-2xl border border-pink-200 bg-surface-950/60 p-4 sm:flex-row sm:items-center"
+                      className="flex flex-col justify-between gap-4 rounded-2xl border border-line bg-surface-950/60 p-4 sm:flex-row sm:items-center"
                     >
                       {editingSection?.id === sec.id ? (
                         <div className="grid w-full gap-3 sm:grid-cols-4">
@@ -1458,7 +1458,7 @@ export function CPanelDashboard({
                                 name: e.target.value,
                               })
                             }
-                            className="rounded-xl border border-pink-200 bg-surface-900 px-3 py-2 text-sm text-ink-900"
+                            className="rounded-xl border border-line bg-surface-900 px-3 py-2 text-sm text-ink-900"
                           />
                           <input
                             type="text"
@@ -1469,7 +1469,7 @@ export function CPanelDashboard({
                                 description: e.target.value,
                               })
                             }
-                            className="rounded-xl border border-pink-200 bg-surface-900 px-3 py-2 text-sm text-ink-900 sm:col-span-2"
+                            className="rounded-xl border border-line bg-surface-900 px-3 py-2 text-sm text-ink-900 sm:col-span-2"
                           />
                           <div className="flex gap-2">
                             <select
@@ -1480,7 +1480,7 @@ export function CPanelDashboard({
                                   icon: e.target.value,
                                 })
                               }
-                              className="flex-1 rounded-xl border border-pink-200 bg-surface-900 px-2 py-2 text-xs text-ink-900"
+                              className="flex-1 rounded-xl border border-line bg-surface-900 px-2 py-2 text-xs text-ink-900"
                             >
                               {AVAILABLE_SECTION_ICONS.map((ic) => (
                                 <option key={ic} value={ic}>
@@ -1491,14 +1491,14 @@ export function CPanelDashboard({
                             <button
                               type="button"
                               onClick={() => handleUpdateSection(editingSection)}
-                              className="rounded-xl bg-accent px-3 py-2 text-xs font-bold text-white"
+                              className="rounded-xl btn-gradient px-3 py-2 text-xs font-bold text-surface-950"
                             >
                               Save
                             </button>
                             <button
                               type="button"
                               onClick={() => setEditingSection(null)}
-                              className="rounded-xl border border-pink-200 px-2.5 py-2 text-xs text-ink-700"
+                              className="rounded-xl border border-line px-2.5 py-2 text-xs text-ink-700"
                             >
                               <X className="h-4 w-4" />
                             </button>
@@ -1519,7 +1519,7 @@ export function CPanelDashboard({
                                   ({sec.items.length} items)
                                 </span>
                                 {!sec.isVisible && (
-                                  <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-700">
+                                  <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-300">
                                     Hidden
                                   </span>
                                 )}
@@ -1535,7 +1535,7 @@ export function CPanelDashboard({
                               type="button"
                               disabled={idx === 0}
                               onClick={() => handleMoveSection(idx, -1)}
-                              className="rounded-lg border border-pink-200 p-2 text-ink-700 disabled:opacity-30"
+                              className="rounded-lg border border-line p-2 text-ink-700 disabled:opacity-30"
                               title="Move up"
                             >
                               <ArrowUp className="h-4 w-4" />
@@ -1544,7 +1544,7 @@ export function CPanelDashboard({
                               type="button"
                               disabled={idx === sections.length - 1}
                               onClick={() => handleMoveSection(idx, 1)}
-                              className="rounded-lg border border-pink-200 p-2 text-ink-700 disabled:opacity-30"
+                              className="rounded-lg border border-line p-2 text-ink-700 disabled:opacity-30"
                               title="Move down"
                             >
                               <ArrowDown className="h-4 w-4" />
@@ -1556,7 +1556,7 @@ export function CPanelDashboard({
                                   isVisible: !sec.isVisible,
                                 })
                               }
-                              className="rounded-lg border border-pink-200 p-2 text-ink-700 hover:text-ink-900"
+                              className="rounded-lg border border-line p-2 text-ink-700 hover:text-ink-900"
                               title="Show/Hide section"
                             >
                               {sec.isVisible ? (
@@ -1568,7 +1568,7 @@ export function CPanelDashboard({
                             <button
                               type="button"
                               onClick={() => setEditingSection(sec)}
-                              className="rounded-lg border border-pink-200 p-2 text-ink-700 hover:text-ink-900"
+                              className="rounded-lg border border-line p-2 text-ink-700 hover:text-ink-900"
                               title="Edit section"
                             >
                               <Edit3 className="h-4 w-4" />
@@ -1578,7 +1578,7 @@ export function CPanelDashboard({
                               onClick={() =>
                                 handleDeleteSection(sec.id, sec.name)
                               }
-                              className="rounded-lg border border-rose-500/30 p-2 text-rose-600 hover:bg-rose-500/15"
+                              className="rounded-lg border border-rose-500/30 p-2 text-rose-400 hover:bg-rose-500/15"
                               title="Delete section"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -1612,7 +1612,7 @@ export function CPanelDashboard({
                         setNewItem({ ...newItem, title: e.target.value })
                       }
                       placeholder="Item Name / Title *"
-                      className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                     <select
                       required
@@ -1620,7 +1620,7 @@ export function CPanelDashboard({
                       onChange={(e) =>
                         setNewItem({ ...newItem, sectionId: e.target.value })
                       }
-                      className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     >
                       {sections.map((s) => (
                         <option key={s.id} value={s.id}>
@@ -1638,7 +1638,7 @@ export function CPanelDashboard({
                         setNewItem({ ...newItem, price: e.target.value })
                       }
                       placeholder="Price"
-                      className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                     <input
                       type="number"
@@ -1652,7 +1652,7 @@ export function CPanelDashboard({
                         })
                       }
                       placeholder="Discount Price (optional)"
-                      className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                   </div>
 
@@ -1663,7 +1663,7 @@ export function CPanelDashboard({
                       setNewItem({ ...newItem, description: e.target.value })
                     }
                     placeholder="Item description / perks (one perk per line)..."
-                    className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                    className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                   />
 
                   <ImageUploadField
@@ -1707,7 +1707,7 @@ export function CPanelDashboard({
                     </div>
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-xs font-bold text-white transition hover:brightness-110"
+                      className="inline-flex items-center gap-2 rounded-xl btn-gradient px-5 py-2.5 text-xs font-bold text-surface-950 transition"
                     >
                       <Plus className="h-4 w-4" />
                       Add Store Item
@@ -1724,7 +1724,7 @@ export function CPanelDashboard({
                     <select
                       value={itemFilterSection}
                       onChange={(e) => setItemFilterSection(e.target.value)}
-                      className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2 text-xs font-semibold text-ink-900 outline-none focus:border-accent"
+                      className="rounded-xl border border-line bg-surface-950 px-3.5 py-2 text-xs font-semibold text-ink-900 outline-none focus:border-accent"
                     >
                       <option value="all">All Sections</option>
                       {sections.map((s) => (
@@ -1739,7 +1739,7 @@ export function CPanelDashboard({
                     {filteredItems.map((it) => (
                       <div
                         key={it.id}
-                        className="rounded-2xl border border-pink-200 bg-surface-950/60 p-4"
+                        className="rounded-2xl border border-line bg-surface-950/60 p-4"
                       >
                         {editingItem?.id === it.id ? (
                           <form
@@ -1757,7 +1757,7 @@ export function CPanelDashboard({
                                     title: e.target.value,
                                   })
                                 }
-                                className="rounded-xl border border-pink-200 bg-surface-900 px-3 py-2 text-sm text-ink-900"
+                                className="rounded-xl border border-line bg-surface-900 px-3 py-2 text-sm text-ink-900"
                               />
                               <select
                                 value={editingItem.sectionId}
@@ -1767,7 +1767,7 @@ export function CPanelDashboard({
                                     sectionId: e.target.value,
                                   })
                                 }
-                                className="rounded-xl border border-pink-200 bg-surface-900 px-3 py-2 text-sm text-ink-900"
+                                className="rounded-xl border border-line bg-surface-900 px-3 py-2 text-sm text-ink-900"
                               >
                                 {sections.map((s) => (
                                   <option key={s.id} value={s.id}>
@@ -1786,7 +1786,7 @@ export function CPanelDashboard({
                                     price: Number(e.target.value),
                                   })
                                 }
-                                className="rounded-xl border border-pink-200 bg-surface-900 px-3 py-2 text-sm text-ink-900"
+                                className="rounded-xl border border-line bg-surface-900 px-3 py-2 text-sm text-ink-900"
                               />
                               <input
                                 type="number"
@@ -1801,7 +1801,7 @@ export function CPanelDashboard({
                                   })
                                 }
                                 placeholder="Discount Price"
-                                className="rounded-xl border border-pink-200 bg-surface-900 px-3 py-2 text-sm text-ink-900"
+                                className="rounded-xl border border-line bg-surface-900 px-3 py-2 text-sm text-ink-900"
                               />
                             </div>
                             <textarea
@@ -1813,7 +1813,7 @@ export function CPanelDashboard({
                                   description: e.target.value,
                                 })
                               }
-                              className="w-full rounded-xl border border-pink-200 bg-surface-900 px-3 py-2 text-sm text-ink-900"
+                              className="w-full rounded-xl border border-line bg-surface-900 px-3 py-2 text-sm text-ink-900"
                             />
                             <ImageUploadField
                               label="Item Image"
@@ -1859,14 +1859,14 @@ export function CPanelDashboard({
                               <div className="flex gap-2">
                                 <button
                                   type="submit"
-                                  className="rounded-xl bg-accent px-4 py-2 text-xs font-bold text-white"
+                                  className="rounded-xl btn-gradient px-4 py-2 text-xs font-bold text-surface-950"
                                 >
                                   Save Item
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => setEditingItem(null)}
-                                  className="rounded-xl border border-pink-200 px-4 py-2 text-xs text-ink-700"
+                                  className="rounded-xl border border-line px-4 py-2 text-xs text-ink-700"
                                 >
                                   Cancel
                                 </button>
@@ -1879,14 +1879,14 @@ export function CPanelDashboard({
                               <img
                                 src={it.imageUrl}
                                 alt={it.title}
-                                className="h-12 w-12 rounded-xl border border-pink-200 bg-surface-900 object-contain p-1"
+                                className="h-12 w-12 rounded-xl border border-line bg-surface-900 object-contain p-1"
                               />
                               <div>
                                 <div className="flex flex-wrap items-center gap-2">
                                   <span className="font-semibold text-ink-900">
                                     {it.title}
                                   </span>
-                                  <span className="rounded-full bg-pink-100 px-2 py-0.5 text-[10px] font-semibold text-ink-700">
+                                  <span className="rounded-full bg-tint-100 px-2 py-0.5 text-[10px] font-semibold text-ink-700">
                                     {it.section?.name || "Section"}
                                   </span>
                                   {it.isFeatured && (
@@ -1896,7 +1896,7 @@ export function CPanelDashboard({
                                     </span>
                                   )}
                                   {!it.isVisible && (
-                                    <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-700">
+                                    <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-300">
                                       Hidden
                                     </span>
                                   )}
@@ -1925,7 +1925,7 @@ export function CPanelDashboard({
                               <button
                                 type="button"
                                 onClick={() => setEditingItem(it)}
-                                className="inline-flex items-center gap-1.5 rounded-lg border border-pink-200 px-3 py-1.5 text-xs font-semibold text-ink-800 hover:bg-pink-50"
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-ink-800 hover:bg-tint-50"
                               >
                                 <Edit3 className="h-3.5 w-3.5" />
                                 Edit
@@ -1933,7 +1933,7 @@ export function CPanelDashboard({
                               <button
                                 type="button"
                                 onClick={() => handleDeleteItem(it.id, it.title)}
-                                className="rounded-lg border border-rose-500/30 p-2 text-rose-600 hover:bg-rose-500/15"
+                                className="rounded-lg border border-rose-500/30 p-2 text-rose-400 hover:bg-rose-500/15"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -1953,7 +1953,7 @@ export function CPanelDashboard({
                 onSubmit={handleSaveSettings}
                 className="glass-panel space-y-6 rounded-2xl p-6 sm:p-8"
               >
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-pink-200 pb-4">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
                   <div>
                     <h2 className="font-display text-2xl font-bold text-ink-900">
                       Payment QR Code &amp; Checkout Instructions
@@ -1966,7 +1966,7 @@ export function CPanelDashboard({
                   <button
                     type="submit"
                     disabled={saving}
-                    className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-xs font-bold text-white transition hover:brightness-110"
+                    className="inline-flex items-center gap-2 rounded-xl btn-gradient px-5 py-2.5 text-xs font-bold text-surface-950 transition"
                   >
                     <Save className="h-4 w-4" />
                     {saving ? "Saving..." : "Save Payment Settings"}
@@ -1996,7 +1996,7 @@ export function CPanelDashboard({
                           paymentReceiverLabel: e.target.value,
                         })
                       }
-                      className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                   </div>
                   <div>
@@ -2012,7 +2012,7 @@ export function CPanelDashboard({
                           discordTicketUrl: e.target.value,
                         })
                       }
-                      className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                   </div>
                   <div>
@@ -2028,7 +2028,7 @@ export function CPanelDashboard({
                           checkoutTitle: e.target.value,
                         })
                       }
-                      className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                   </div>
                   <div>
@@ -2044,7 +2044,7 @@ export function CPanelDashboard({
                           checkoutSubtitle: e.target.value,
                         })
                       }
-                      className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                   </div>
                 </div>
@@ -2063,7 +2063,7 @@ export function CPanelDashboard({
                           checkoutInstruction1: e.target.value,
                         })
                       }
-                      className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                   </div>
                   <div>
@@ -2079,7 +2079,7 @@ export function CPanelDashboard({
                           checkoutInstruction2: e.target.value,
                         })
                       }
-                      className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                   </div>
                   <div>
@@ -2095,7 +2095,7 @@ export function CPanelDashboard({
                           checkoutInstruction3: e.target.value,
                         })
                       }
-                      className="w-full rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                      className="w-full rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                     />
                   </div>
                 </div>
@@ -2118,7 +2118,7 @@ export function CPanelDashboard({
 
                 <form
                   onSubmit={handleAddEmail}
-                  className="grid gap-3 rounded-2xl border border-pink-200 bg-surface-950/70 p-4 md:grid-cols-3"
+                  className="grid gap-3 rounded-2xl border border-line bg-surface-950/70 p-4 md:grid-cols-3"
                 >
                   <input
                     type="email"
@@ -2128,7 +2128,7 @@ export function CPanelDashboard({
                       setNewEmail({ ...newEmail, email: e.target.value })
                     }
                     placeholder="owner@gmail.com"
-                    className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                    className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                   />
                   <input
                     type="text"
@@ -2137,11 +2137,11 @@ export function CPanelDashboard({
                       setNewEmail({ ...newEmail, label: e.target.value })
                     }
                     placeholder="Label (e.g. Owner / Co-Owner)"
-                    className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                    className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                   />
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-xs font-bold text-white transition hover:brightness-110"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl btn-gradient px-5 py-2.5 text-xs font-bold text-surface-950 transition"
                   >
                     <Plus className="h-4 w-4" />
                     Add Notification Gmail
@@ -2149,7 +2149,7 @@ export function CPanelDashboard({
                 </form>
 
                 {emails.length === 0 ? (
-                  <div className="rounded-2xl border border-amber-500/25 bg-amber-500/10 p-6 text-center text-xs text-amber-700">
+                  <div className="rounded-2xl border border-amber-500/25 bg-amber-500/10 p-6 text-center text-xs text-amber-300">
                     No notification emails configured yet. Add one or more Gmail
                     addresses above to receive instant order alerts.
                   </div>
@@ -2158,21 +2158,21 @@ export function CPanelDashboard({
                     {emails.map((em) => (
                       <div
                         key={em.id}
-                        className="flex flex-col justify-between gap-3 rounded-2xl border border-pink-200 bg-surface-950/60 p-4 sm:flex-row sm:items-center"
+                        className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surface-950/60 p-4 sm:flex-row sm:items-center"
                       >
                         <div>
                           <div className="flex items-center gap-2">
                             <span className="font-semibold text-ink-900">
                               {em.email}
                             </span>
-                            <span className="rounded-full bg-pink-100 px-2.5 py-0.5 text-[10px] font-semibold text-ink-700">
+                            <span className="rounded-full bg-tint-100 px-2.5 py-0.5 text-[10px] font-semibold text-ink-700">
                               {em.label}
                             </span>
                             <span
                               className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                                 em.isActive
-                                  ? "bg-emerald-500/20 text-emerald-600"
-                                  : "bg-pink-100 text-ink-600"
+                                  ? "bg-emerald-500/20 text-emerald-400"
+                                  : "bg-tint-100 text-ink-600"
                               }`}
                             >
                               {em.isActive ? "Active" : "Paused"}
@@ -2184,7 +2184,7 @@ export function CPanelDashboard({
                             type="button"
                             disabled={testingEmailId === em.id}
                             onClick={() => handleTestEmail(em)}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-pink-200 px-3 py-1.5 text-xs font-semibold text-ink-800 hover:border-accent/50 hover:text-ink-900 disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-ink-800 hover:border-accent/50 hover:text-ink-900 disabled:opacity-50"
                           >
                             <Send className="h-3.5 w-3.5 text-accent" />
                             {testingEmailId === em.id
@@ -2194,14 +2194,14 @@ export function CPanelDashboard({
                           <button
                             type="button"
                             onClick={() => handleToggleEmail(em)}
-                            className="rounded-lg border border-pink-200 px-3 py-1.5 text-xs font-semibold text-ink-700 hover:text-ink-900"
+                            className="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-ink-700 hover:text-ink-900"
                           >
                             {em.isActive ? "Pause" : "Enable"}
                           </button>
                           <button
                             type="button"
                             onClick={() => handleDeleteEmail(em.id)}
-                            className="rounded-lg border border-rose-500/30 p-2 text-rose-600 hover:bg-rose-500/15"
+                            className="rounded-lg border border-rose-500/30 p-2 text-rose-400 hover:bg-rose-500/15"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
@@ -2229,7 +2229,7 @@ export function CPanelDashboard({
                   <button
                     type="button"
                     onClick={loadAllAdminData}
-                    className="inline-flex items-center gap-2 rounded-xl border border-pink-200 bg-pink-50 px-4 py-2 text-xs font-semibold text-ink-800 hover:bg-pink-100"
+                    className="inline-flex items-center gap-2 rounded-xl border border-line bg-tint-50 px-4 py-2 text-xs font-semibold text-ink-800 hover:bg-tint-100"
                   >
                     <RefreshCw className="h-3.5 w-3.5" />
                     Refresh Orders
@@ -2244,13 +2244,13 @@ export function CPanelDashboard({
                       value={orderSearch}
                       onChange={(e) => setOrderSearch(e.target.value)}
                       placeholder="Search by Order ID, Username, or UTR..."
-                      className="w-full rounded-xl border border-pink-200 bg-surface-950 py-2.5 pl-10 pr-4 text-sm text-ink-900 placeholder-ink-400 outline-none focus:border-accent"
+                      className="w-full rounded-xl border border-line bg-surface-950 py-2.5 pl-10 pr-4 text-sm text-ink-900 placeholder-ink-400 outline-none focus:border-accent"
                     />
                   </div>
                   <select
                     value={orderStatusFilter}
                     onChange={(e) => setOrderStatusFilter(e.target.value)}
-                    className="rounded-xl border border-pink-200 bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
+                    className="rounded-xl border border-line bg-surface-950 px-3.5 py-2.5 text-sm text-ink-900 outline-none focus:border-accent"
                   >
                     <option value="all">All Statuses</option>
                     {ORDER_STATUSES.map((st) => (
@@ -2262,7 +2262,7 @@ export function CPanelDashboard({
                 </div>
 
                 {filteredOrders.length === 0 ? (
-                  <div className="rounded-2xl border border-pink-200 bg-surface-950/60 p-10 text-center text-sm text-ink-600">
+                  <div className="rounded-2xl border border-line bg-surface-950/60 p-10 text-center text-sm text-ink-600">
                     No matching orders found.
                   </div>
                 ) : (
@@ -2270,9 +2270,9 @@ export function CPanelDashboard({
                     {filteredOrders.map((ord) => (
                       <div
                         key={ord.id}
-                        className="rounded-2xl border border-pink-200 bg-surface-950/75 p-5"
+                        className="rounded-2xl border border-line bg-surface-950/75 p-5"
                       >
-                        <div className="flex flex-col justify-between gap-4 border-b border-pink-200 pb-4 lg:flex-row lg:items-center">
+                        <div className="flex flex-col justify-between gap-4 border-b border-line pb-4 lg:flex-row lg:items-center">
                           <div className="flex items-center gap-3.5">
                             <PlayerAvatar username={ord.username} size={44} />
                             <div>
@@ -2283,7 +2283,7 @@ export function CPanelDashboard({
                                 <span className="font-semibold text-ink-900">
                                   {ord.username}
                                 </span>
-                                <span className="rounded-full bg-pink-100 px-2 py-0.5 text-[10px] font-semibold text-ink-700">
+                                <span className="rounded-full bg-tint-100 px-2 py-0.5 text-[10px] font-semibold text-ink-700">
                                   {ord.edition}
                                 </span>
                                 <span
@@ -2309,8 +2309,8 @@ export function CPanelDashboard({
                                 <span
                                   className={
                                     ord.emailSent
-                                      ? "text-emerald-600"
-                                      : "text-amber-600"
+                                      ? "text-emerald-400"
+                                      : "text-amber-400"
                                   }
                                   title={ord.emailError || undefined}
                                 >
@@ -2327,7 +2327,7 @@ export function CPanelDashboard({
                           </div>
 
                           <div className="flex flex-wrap items-center gap-2.5">
-                            <div className="mr-2 font-display text-2xl font-bold text-emerald-600">
+                            <div className="mr-2 font-display text-2xl font-bold text-emerald-400">
                               {formatMoney(ord.totalAmount, ord.currencySymbol)}
                             </div>
                             {ord.screenshotUrl && (
@@ -2336,7 +2336,7 @@ export function CPanelDashboard({
                                 onClick={() =>
                                   setPreviewScreenshot(ord.screenshotUrl)
                                 }
-                                className="inline-flex items-center gap-1.5 rounded-xl border border-pink-300 bg-pink-50 px-3 py-2 text-xs font-semibold text-ink-800 hover:bg-pink-100"
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-line-strong bg-tint-50 px-3 py-2 text-xs font-semibold text-ink-800 hover:bg-tint-100"
                               >
                                 <Eye className="h-3.5 w-3.5 text-accent" />
                                 Receipt
@@ -2347,7 +2347,7 @@ export function CPanelDashboard({
                               onChange={(e) =>
                                 handleUpdateOrderStatus(ord.id, e.target.value)
                               }
-                              className="rounded-xl border border-pink-300 bg-surface-900 px-3 py-2 text-xs font-bold text-ink-900 outline-none focus:border-accent"
+                              className="rounded-xl border border-line-strong bg-surface-900 px-3 py-2 text-xs font-bold text-ink-900 outline-none focus:border-accent"
                             >
                               {ORDER_STATUSES.map((st) => (
                                 <option key={st} value={st}>
@@ -2360,7 +2360,7 @@ export function CPanelDashboard({
                               onClick={() =>
                                 handleDeleteOrder(ord.id, ord.orderCode)
                               }
-                              className="rounded-xl border border-rose-500/30 p-2 text-rose-600 hover:bg-rose-500/15"
+                              className="rounded-xl border border-rose-500/30 p-2 text-rose-400 hover:bg-rose-500/15"
                               title="Delete order"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -2372,7 +2372,7 @@ export function CPanelDashboard({
                           {ord.items.map((line) => (
                             <span
                               key={line.id}
-                              className="inline-flex items-center gap-1.5 rounded-lg border border-pink-200 bg-surface-900 px-3 py-1.5 text-xs text-ink-800"
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-900 px-3 py-1.5 text-xs text-ink-800"
                             >
                               <span className="font-semibold">
                                 {line.itemTitle}
@@ -2404,7 +2404,7 @@ export function CPanelDashboard({
       {/* Screenshot Preview Lightbox */}
       {previewScreenshot && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink-900/40 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
           onClick={() => setPreviewScreenshot(null)}
         >
           <div
@@ -2414,7 +2414,7 @@ export function CPanelDashboard({
             <button
               type="button"
               onClick={() => setPreviewScreenshot(null)}
-              className="absolute right-3 top-3 rounded-lg bg-white/90 p-1.5 text-ink-900 hover:bg-white"
+              className="absolute right-3 top-3 rounded-lg bg-surface-900/90 p-1.5 text-ink-900 hover:bg-surface-800"
             >
               <X className="h-5 w-5" />
             </button>

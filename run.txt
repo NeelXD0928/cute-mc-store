@@ -1,0 +1,20 @@
+﻿== stop dev server ==
+stopped 26696
+== db push ==
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "neondb", schema "public" at "ep-misty-mouse-biso6osh.c-5.ap-southeast-1.aws.neon.tech"
+
+Your database is now in sync with your Prisma schema. Done in 2.36s
+
+Running generate... (Use --skip-generate to skip the generators)
+[2K[1A[2K[GRunning generate... - Prisma Client
+[2K[1A[2K[G✔ Generated Prisma Client (v5.22.0) to .\node_modules\@prisma\client in 102ms
+
+DBPUSH_EXIT=0
+== build ==
+BUILD_EXIT=1
+== start dev ==
+store api: 200
+== upload test ==
+RUN_DONE

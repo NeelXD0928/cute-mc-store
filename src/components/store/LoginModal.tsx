@@ -40,7 +40,7 @@ export function LoginModal({ siteName }: { siteName: string }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink-900/40 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
       onClick={closeLoginModal}
     >
       <div
@@ -53,7 +53,7 @@ export function LoginModal({ siteName }: { siteName: string }) {
           type="button"
           onClick={closeLoginModal}
           aria-label="Close login modal"
-          className="absolute right-4 top-4 rounded-lg p-1.5 text-ink-600 transition hover:bg-pink-100 hover:text-ink-900"
+          className="absolute right-4 top-4 rounded-lg p-1.5 text-ink-600 transition hover:bg-tint-100 hover:text-ink-900"
         >
           <X className="h-5 w-5" />
         </button>
@@ -82,7 +82,7 @@ export function LoginModal({ siteName }: { siteName: string }) {
             <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink-700">
               Edition
             </label>
-            <div className="grid grid-cols-2 gap-2 rounded-xl bg-surface-950/90 p-1 ring-1 ring-pink-200">
+            <div className="grid grid-cols-2 gap-2 rounded-xl bg-surface-950/90 p-1 ring-1 ring-line">
               {(["Java", "Bedrock"] as const).map((ed) => (
                 <button
                   key={ed}
@@ -90,7 +90,7 @@ export function LoginModal({ siteName }: { siteName: string }) {
                   onClick={() => setEdition(ed)}
                   className={`rounded-lg py-2 text-sm font-semibold transition ${
                     edition === ed
-                      ? "bg-accent text-white shadow"
+                      ? "btn-gradient text-surface-950 shadow"
                       : "text-ink-600 hover:text-ink-900"
                   }`}
                 >
@@ -116,12 +116,12 @@ export function LoginModal({ siteName }: { siteName: string }) {
               placeholder={
                 edition === "Bedrock" ? "e.g. .PlayerName or Gamertag" : "e.g. Notch"
               }
-              className="w-full rounded-xl border border-pink-200 bg-surface-950/90 px-4 py-3 text-sm text-ink-900 placeholder-ink-400 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/25"
+              className="w-full rounded-xl border border-line bg-surface-950/90 px-4 py-3 text-sm text-ink-900 placeholder-ink-400 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/25"
             />
           </div>
 
           {error && (
-            <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-600">
+            <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-400">
               {error}
             </div>
           )}
@@ -129,7 +129,7 @@ export function LoginModal({ siteName }: { siteName: string }) {
           <button
             type="submit"
             disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl btn-gradient px-5 py-3 text-sm font-bold text-surface-950 transition disabled:opacity-60"
           >
             {submitting ? (
               <>

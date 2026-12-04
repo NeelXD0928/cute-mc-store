@@ -9,22 +9,33 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Light background surfaces (white -> soft pink).
+        // Dark background surfaces (near-black with a plum tint).
         surface: {
-          950: "#ffffff",
-          900: "#fff7fb",
-          850: "#fff0f6",
-          800: "#ffe8f2",
-          700: "#fcd5e6",
+          950: "#0a0610",
+          900: "#110a19",
+          850: "#160d20",
+          800: "#1d1129",
+          700: "#2a1839",
         },
-        // Text colours (deep plum, readable on white and pink).
+        // Text colours (white with a soft pink tint, readable on dark).
         ink: {
-          900: "#4a1838",
-          800: "#5c2348",
-          700: "#74365d",
-          600: "#8f5277",
-          500: "#a96f91",
-          400: "#c595b0",
+          900: "#fff5fa",
+          800: "#f7e4ef",
+          700: "#e6c8da",
+          600: "#c8a2b9",
+          500: "#a7839a",
+          400: "#85667a",
+        },
+        // Translucent pink lines and tints for borders, dividers and soft fills.
+        line: {
+          soft: "rgb(244 114 182 / 0.10)",
+          DEFAULT: "rgb(244 114 182 / 0.18)",
+          strong: "rgb(244 114 182 / 0.32)",
+        },
+        tint: {
+          50: "rgb(244 114 182 / 0.06)",
+          100: "rgb(244 114 182 / 0.12)",
+          200: "rgb(244 114 182 / 0.20)",
         },
         accent: "rgb(var(--accent-rgb) / <alpha-value>)",
       },

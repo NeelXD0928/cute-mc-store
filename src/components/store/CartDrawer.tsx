@@ -32,14 +32,14 @@ export function CartDrawer({ currencySymbol }: { currencySymbol: string }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-ink-900/40 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm"
       onClick={() => setIsCartOpen(false)}
     >
       <aside
-        className="glass-panel flex h-full w-full max-w-md flex-col border-l border-pink-200 shadow-2xl"
+        className="glass-panel flex h-full w-full max-w-md flex-col border-l border-line shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-pink-200 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/15 text-accent">
               <ShoppingBag className="h-5 w-5" />
@@ -57,14 +57,14 @@ export function CartDrawer({ currencySymbol }: { currencySymbol: string }) {
             type="button"
             onClick={() => setIsCartOpen(false)}
             aria-label="Close cart"
-            className="rounded-lg p-1.5 text-ink-600 transition hover:bg-pink-100 hover:text-ink-900"
+            className="rounded-lg p-1.5 text-ink-600 transition hover:bg-tint-100 hover:text-ink-900"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {player && (
-          <div className="mx-5 mt-4 flex items-center gap-3 rounded-xl border border-pink-200 bg-surface-950/70 px-3.5 py-2.5">
+          <div className="mx-5 mt-4 flex items-center gap-3 rounded-xl border border-line bg-surface-950/70 px-3.5 py-2.5">
             <PlayerAvatar username={player.username} size={34} />
             <div className="min-w-0 flex-1">
               <div className="truncate text-sm font-semibold text-ink-900">
@@ -74,7 +74,7 @@ export function CartDrawer({ currencySymbol }: { currencySymbol: string }) {
                 {player.edition} Edition
               </div>
             </div>
-            <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-600">
+            <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-400">
               Verified
             </span>
           </div>
@@ -83,7 +83,7 @@ export function CartDrawer({ currencySymbol }: { currencySymbol: string }) {
         <div className="flex-1 overflow-y-auto px-5 py-4">
           {cart.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
-              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-pink-50 text-ink-500">
+              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-tint-50 text-ink-500">
                 <ShoppingBag className="h-7 w-7" />
               </div>
               <p className="text-sm font-semibold text-ink-800">
@@ -104,12 +104,12 @@ export function CartDrawer({ currencySymbol }: { currencySymbol: string }) {
                 return (
                   <div
                     key={item.id}
-                    className="flex items-center gap-3.5 rounded-xl border border-pink-200 bg-surface-900/80 p-3"
+                    className="flex items-center gap-3.5 rounded-xl border border-line bg-surface-900/80 p-3"
                   >
                     <img
                       src={item.imageUrl}
                       alt={item.title}
-                      className="h-14 w-14 shrink-0 rounded-xl bg-surface-950 object-contain p-1.5 ring-1 ring-pink-200"
+                      className="h-14 w-14 shrink-0 rounded-xl bg-surface-950 object-contain p-1.5 ring-1 ring-line"
                     />
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-sm font-semibold text-ink-900">
@@ -127,7 +127,7 @@ export function CartDrawer({ currencySymbol }: { currencySymbol: string }) {
                           )}
                       </div>
                       <div className="mt-2 flex items-center gap-2">
-                        <div className="inline-flex items-center rounded-lg border border-pink-200 bg-surface-950">
+                        <div className="inline-flex items-center rounded-lg border border-line bg-surface-950">
                           <button
                             type="button"
                             onClick={() =>
@@ -156,7 +156,7 @@ export function CartDrawer({ currencySymbol }: { currencySymbol: string }) {
                           type="button"
                           onClick={() => removeFromCart(item.id)}
                           aria-label="Remove item"
-                          className="rounded-lg p-1.5 text-ink-500 transition hover:bg-rose-500/15 hover:text-rose-600"
+                          className="rounded-lg p-1.5 text-ink-500 transition hover:bg-rose-500/15 hover:text-rose-400"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -175,7 +175,7 @@ export function CartDrawer({ currencySymbol }: { currencySymbol: string }) {
           )}
         </div>
 
-        <div className="border-t border-pink-200 bg-surface-950/80 p-5">
+        <div className="border-t border-line bg-surface-950/80 p-5">
           <div className="mb-4 flex items-center justify-between">
             <span className="text-sm text-ink-600">Subtotal</span>
             <span className="font-display text-2xl font-bold text-ink-900">
@@ -186,7 +186,7 @@ export function CartDrawer({ currencySymbol }: { currencySymbol: string }) {
             type="button"
             disabled={cart.length === 0}
             onClick={handleCheckout}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3.5 text-sm font-bold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45"
+            className="flex w-full items-center justify-center gap-2 rounded-xl btn-gradient px-5 py-3.5 text-sm font-bold text-surface-950 transition disabled:cursor-not-allowed disabled:opacity-45"
           >
             <span>Proceed to Purchase</span>
             <ArrowRight className="h-4 w-4" />
