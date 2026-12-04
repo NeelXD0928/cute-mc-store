@@ -1,0 +1,139 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Vercel's filesystem is read-only and resets between requests, so SQLite
+// cannot be used there. Use a hosted PostgreSQL database (e.g. Neon from the
+// Vercel Marketplace, which sets DATABASE_URL and DATABASE_URL_UNPOOLED).
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+model SiteSettings {
+  id                      String   @id @default("default")
+  siteName                String   @default("Cute MC")
+  logoUrl                 String   @default("/defaults/logo.svg")
+  heroBannerUrl           String   @default("/defaults/banner.svg")
+  serverIp                String   @default("play.cutemc.net")
+  javaPort                String   @default("25565")
+  bedrockIp               String   @default("play.cutemc.net")
+  bedrockPort             String   @default("19132")
+  discordUrl              String   @default("https://discord.gg/cutemc")
+  currencySymbol          String   @default("$")
+  accentColor             String   @default("#ec4899")
+
+  announcementEnabled     Boolean  @default(true)
+  announcementBadge       String   @default("SEASON 4 LIVE")
+  announcementText        String   @default("Welcome to the official server store! Enjoy up to 25% OFF on seasonal ranks and crate bundles.")
+
+  heroBadge               String   @default("OFFICIAL SERVER STORE")
+  heroTitle               String   @default("Elevate Your Adventure")
+  heroSubtitle            String   @default("Unlock exclusive ranks, mythic crate keys, coin pouches, and limited-edition bundles. Instant verification workflow with direct in-game delivery.")
+  heroCtaText             String   @default("Browse Store")
+
+  navStoreLabel           String   @default("Store")
+  navDiscordLabel         String   @default("Discord")
+  navLoginLabel           String   @default("Login")
+  navCartLabel            String   @default("Cart")
+
+  featuredSectionTitle    String   @default("Featured Packages")
+  featuredSectionSubtitle String   @default("Most popular upgrades chosen by our community")
+
+  footerText              String   @default("© 2026 Cute MC. All rights reserved.")
+  footerDisclaimer        String   @default("Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.")
+
+  qrCodeUrl               String   @default("/defaults/qr-placeholder.svg")
+  paymentReceiverLabel    String   @default("Official Server Treasury")
+  checkoutTitle           String   @default("Complete Your Order")
+  checkoutSubtitle        String   @default("Secure Direct QR Payment & Manual Verification")
+  checkoutInstruction1    String   @default("Scan the QR code and complete your payment, then enter your Transaction ID / UTR below.")
+  checkoutInstruction2    String   @default("Our team will manually verify your payment. Staying online on the Minecraft server is mandatory—your item(s) will be delivered in-game within 15 to 20 minutes after verification.")
+  checkoutInstruction3    String   @default("Need help? Join our Discord server and open a support ticket.")
+  discordTicketUrl        String   @default("https://discord.gg/cutemc")
+
+  updatedAt               DateTime @updatedAt
+}
+
+model CustomSection {
+  id         String   @id @default(cuid())
+  title      String
+  subtitle   String   @default("")
+  body       String   @default("")
+  badgeText  String   @default("")
+  buttonText String   @default("")
+  buttonUrl  String   @default("")
+  imageUrl   String   @default("")
+  placement  String   @default("after_store")
+  sortOrder  Int      @default(0)
+  isVisible  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model StoreSection {
+  id          String      @id @default(cuid())
+  name        String
+  slug        String      @unique
+  description String      @default("")
+  icon        String      @default("Package")
+  sortOrder   Int         @default(0)
+  isVisible   Boolean     @default(true)
+  items       StoreItem[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model StoreItem {
+  id            String       @id @default(cuid())
+  title         String
+  description   String
+  imageUrl      String       @default("/defaults/rank-vip.svg")
+  price         Float
+  discountPrice Float?
+  isFeatured    Boolean      @default(false)
+  isVisible     Boolean      @default(true)
+  sortOrder     Int          @default(0)
+  sectionId     String
+  section       StoreSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+}
+
+model NotificationEmail {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  label     String   @default("Admin Alert")
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id             String      @id @default(cuid())
+  orderCode      String      @unique
+  username       String
+  edition        String      @default("Java")
+  totalAmount    Float
+  currencySymbol String      @default("$")
+  transactionId  String
+  screenshotUrl  String?
+  status         String      @default("Pending Verification")
+  emailSent      Boolean     @default(false)
+  emailError     String?
+  notes          String?
+  items          OrderItem[]
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  itemId    String?
+  itemTitle String
+  unitPrice Float
+  quantity  Int
+  lineTotal Float
+}
