@@ -167,11 +167,24 @@ export async function POST(req: NextRequest) {
       select: { email: true },
     });
 
+    // Recipients: active emails from CPanel, plus ORDER_NOTIFY_EMAIL if set (never duplicated).
+    const recipients = Array.from(
+      new Set(
+        [...activeEmails.map((e) => e.email), process.env.ORDER_NOTIFY_EMAIL || ""]
+          .map((e) => e.trim().toLowerCase())
+          .filter(Boolean)
+      )
+    );
+
     const emailResult = await sendOrderNotificationEmails(
       createdOrder,
       settings,
-      activeEmails.map((e) => e.email)
+      recipients,
+      req.nextUrl.origin
     );
+    if (!emailResult.sent) {
+      console.error(`Order ${orderCode} email not sent:`, emailResult.error);
+    }
 
     const updatedOrder = await prisma.order.update({
       where: { id: createdOrder.id },

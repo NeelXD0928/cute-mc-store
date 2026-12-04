@@ -87,6 +87,13 @@ npm run build
 npm run start
 ```
 
+### Order Emails
+Every new order is emailed to the active addresses in **CPanel → Emails**, plus `ORDER_NOTIFY_EMAIL` if set. Sending uses Gmail SMTP:
+1. Turn on 2-Step Verification for the Gmail account that will send the emails.
+2. Create an App Password at https://myaccount.google.com/apppasswords.
+3. Set `SMTP_USER` to that Gmail address and `SMTP_PASS` to the 16-character App Password (in `.env` locally, and in Vercel under Settings → Environment Variables), then redeploy.
+4. Use **Send Test** in CPanel → Emails to confirm. If an order email fails, the reason is shown on the order in CPanel.
+
 ### Image Storage
 All uploads (logo, banner, item images, icons, QR code, payment screenshots) go through `src/lib/image-storage.ts`. Supported formats are PNG, JPG, WEBP, GIF, AVIF, SVG and ICO, up to 4 MB each. Files are saved in the `StoredImage` database table and served from `/api/uploads/<file>`. If a Vercel Blob store is connected, they go to Blob instead.
 

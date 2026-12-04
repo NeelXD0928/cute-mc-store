@@ -14,12 +14,34 @@ export interface OrderEmailPayload {
   items: OrderItem[];
 }
 
-function getTransporter() {
+const SMTP_NOT_CONFIGURED =
+  "Email login is not set up. Set SMTP_USER to your Gmail address and SMTP_PASS to a 16-character Google App Password (in Vercel: Settings > Environment Variables), then redeploy.";
+
+function getSmtpCredentials(): { user: string; pass: string } | null {
   const user = process.env.SMTP_USER?.trim();
-  const pass = process.env.SMTP_PASS?.trim();
-  if (!user || !pass) {
+  // Google shows App Passwords as "abcd efgh ijkl mnop"; the spaces are not part of it.
+  const pass = process.env.SMTP_PASS?.replace(/\s+/g, "");
+  if (!user || !pass) return null;
+  // Values copied unchanged from .env.example.
+  if (/your-store-email|your-16-char/i.test(user + pass)) return null;
+  return { user, pass };
+}
+
+/** Turn SMTP errors into a message the store owner can act on. */
+function describeSmtpError(err: unknown, fallback: string): string {
+  const message = err instanceof Error ? err.message : fallback;
+  if (/535|Username and Password not accepted|BadCredentials|Invalid login/i.test(message)) {
+    return `Gmail rejected the login. SMTP_PASS must be a Google App Password (not your normal Gmail password) created for the same account as SMTP_USER. Details: ${message}`;
+  }
+  return message;
+}
+
+function getTransporter() {
+  const creds = getSmtpCredentials();
+  if (!creds) {
     return null;
   }
+  const { user, pass } = creds;
 
   const host = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
   const port = Number(process.env.SMTP_PORT || 465);
@@ -42,7 +64,8 @@ function getTransporter() {
 export async function sendOrderNotificationEmails(
   order: OrderEmailPayload,
   settings: SiteSettings,
-  recipients: string[]
+  recipients: string[],
+  siteUrl?: string
 ): Promise<{ sent: boolean; error?: string }> {
   const cleanRecipients = recipients
     .map((r) => r.trim())
@@ -57,15 +80,18 @@ export async function sendOrderNotificationEmails(
 
   const transporter = getTransporter();
   if (!transporter) {
-    return {
-      sent: false,
-      error: "SMTP credentials (SMTP_USER / SMTP_PASS) are not configured in .env.",
-    };
+    return { sent: false, error: SMTP_NOT_CONFIGURED };
   }
 
   const fromName = process.env.SMTP_FROM_NAME?.trim() || settings.siteName;
   const fromEmail = process.env.SMTP_USER!.trim();
   const timestamp = order.createdAt.toUTCString();
+
+  // Screenshot links are stored as "/api/uploads/..."; make them clickable in the email.
+  const screenshotLink =
+    order.screenshotUrl && siteUrl && order.screenshotUrl.startsWith("/")
+      ? `${siteUrl}${order.screenshotUrl}`
+      : order.screenshotUrl;
 
   const itemRowsHtml = order.items
     .map(
@@ -142,11 +168,11 @@ export async function sendOrderNotificationEmails(
           </table>
 
           ${
-            order.screenshotUrl
+            screenshotLink
               ? `<p style="margin:16px 0 0;font-size:13px;color:#8f5277;">
-                  Payment Screenshot Attached: <strong style="color:#5c2348;">${escapeHtml(order.screenshotUrl)}</strong> (viewable in CPanel Orders Manager).
+                  Payment Screenshot: <a href="${escapeHtml(screenshotLink)}" style="color:#db2777;font-weight:700;">View screenshot</a> (also in CPanel Orders Manager).
                 </p>`
-              : ""
+              : `<p style="margin:16px 0 0;font-size:13px;color:#8f5277;">No payment screenshot was uploaded.</p>`
           }
 
           <p style="margin:20px 0 0;font-size:12px;color:#a96f91;">
@@ -166,8 +192,7 @@ export async function sendOrderNotificationEmails(
     });
     return { sent: true };
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Failed to send SMTP email";
-    return { sent: false, error: message };
+    return { sent: false, error: describeSmtpError(err, "Failed to send SMTP email") };
   }
 }
 
@@ -177,10 +202,7 @@ export async function sendTestNotificationEmail(
 ): Promise<{ sent: boolean; error?: string }> {
   const transporter = getTransporter();
   if (!transporter) {
-    return {
-      sent: false,
-      error: "SMTP credentials (SMTP_USER / SMTP_PASS) are not configured in .env.",
-    };
+    return { sent: false, error: SMTP_NOT_CONFIGURED };
   }
   const fromName = process.env.SMTP_FROM_NAME?.trim() || settings.siteName;
   const fromEmail = process.env.SMTP_USER!.trim();
@@ -200,7 +222,6 @@ export async function sendTestNotificationEmail(
     });
     return { sent: true };
   } catch (err) {
-    const message = err instanceof Error ? err.message : "SMTP test failed";
-    return { sent: false, error: message };
+    return { sent: false, error: describeSmtpError(err, "SMTP test failed") };
   }
 }
