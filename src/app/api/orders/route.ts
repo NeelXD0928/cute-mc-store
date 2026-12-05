@@ -5,17 +5,33 @@ import { ensureDatabaseSeeded } from "@/lib/seed";
 import { sendOrderNotificationEmails } from "@/lib/mailer";
 import { validateMinecraftUsername } from "@/lib/validation";
 
-function isVercelBlobUrl(value: string): boolean {
-  try {
-    const url = new URL(value);
-    return (
-      url.protocol === "https:" &&
-      url.hostname.endsWith(".public.blob.vercel-storage.com") &&
-      url.pathname.startsWith("/uploads/")
-    );
-  } catch {
-    return false;
+export const runtime = "nodejs";
+
+// Vercel Functions reject request bodies larger than 4.5 MB.
+const MAX_SCREENSHOT_BYTES = 4 * 1024 * 1024;
+const SCREENSHOT_TYPES: Record<string, string> = {
+  "image/png": "png",
+  "image/jpeg": "jpg",
+  "image/jpg": "jpg",
+  "image/webp": "webp",
+  "image/gif": "gif",
+};
+
+/**
+ * The checkout sends multipart form data: an "order" JSON field plus an optional
+ * "screenshot" file. The screenshot is only attached to the order email; it is
+ * never written to the database or to storage.
+ */
+async function readOrderRequest(req: NextRequest) {
+  const contentType = req.headers.get("content-type") || "";
+  if (!contentType.includes("multipart/form-data")) {
+    return { body: await req.json(), screenshot: null as File | null };
   }
+  const form = await req.formData();
+  const raw = form.get("order");
+  const body = typeof raw === "string" ? JSON.parse(raw) : {};
+  const file = form.get("screenshot");
+  return { body, screenshot: file instanceof File && file.size > 0 ? file : null };
 }
 
 interface IncomingCartLine {
@@ -26,7 +42,7 @@ interface IncomingCartLine {
 export async function POST(req: NextRequest) {
   try {
     await ensureDatabaseSeeded();
-    const body = await req.json();
+    const { body, screenshot } = await readOrderRequest(req);
 
     const usernameCheck = validateMinecraftUsername(
       typeof body?.username === "string" ? body.username : ""
@@ -49,21 +65,27 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const screenshotUrl =
-      typeof body?.screenshotUrl === "string" && body.screenshotUrl.trim().length > 0
-        ? body.screenshotUrl.trim()
-        : null;
-
-    if (
-      screenshotUrl &&
-      !screenshotUrl.startsWith("/api/uploads/") &&
-      !screenshotUrl.startsWith("/uploads/") &&
-      !isVercelBlobUrl(screenshotUrl)
-    ) {
-      return NextResponse.json(
-        { error: "Invalid screenshot attachment reference." },
-        { status: 400 }
-      );
+    let screenshotAttachment: { filename: string; content: Buffer; contentType: string } | null =
+      null;
+    if (screenshot) {
+      const ext = SCREENSHOT_TYPES[screenshot.type.toLowerCase()];
+      if (!ext) {
+        return NextResponse.json(
+          { error: "Screenshot must be a PNG, JPG, WEBP or GIF image." },
+          { status: 400 }
+        );
+      }
+      if (screenshot.size > MAX_SCREENSHOT_BYTES) {
+        return NextResponse.json(
+          { error: "Screenshot is too large (max 4 MB)." },
+          { status: 400 }
+        );
+      }
+      screenshotAttachment = {
+        filename: `payment-screenshot.${ext}`,
+        content: Buffer.from(await screenshot.arrayBuffer()),
+        contentType: screenshot.type,
+      };
     }
 
     const rawItems: unknown[] = Array.isArray(body?.items) ? body.items : [];
@@ -151,7 +173,8 @@ export async function POST(req: NextRequest) {
         totalAmount,
         currencySymbol: settings.currencySymbol,
         transactionId,
-        screenshotUrl,
+        // The screenshot is emailed, not stored.
+        screenshotUrl: null,
         status: "Pending Verification",
         items: {
           create: orderItemsData,
@@ -180,7 +203,8 @@ export async function POST(req: NextRequest) {
       createdOrder,
       settings,
       recipients,
-      req.nextUrl.origin
+      req.nextUrl.origin,
+      screenshotAttachment
     );
     if (!emailResult.sent) {
       console.error(`Order ${orderCode} email not sent:`, emailResult.error);

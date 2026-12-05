@@ -40,6 +40,7 @@ export function CheckoutClient({ settings }: { settings: SiteSettingsData }) {
   const [qrRevealed, setQrRevealed] = useState(false);
   const [transactionId, setTransactionId] = useState("");
   const [screenshotUrl, setScreenshotUrl] = useState<string | null>(null);
+  const [screenshotFile, setScreenshotFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -55,35 +56,30 @@ export function CheckoutClient({ settings }: { settings: SiteSettingsData }) {
   const minutesStr = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
   const secondsStr = String(secondsLeft % 60).padStart(2, "0");
 
-  const handleScreenshotUpload = async (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
+  // The screenshot stays in the browser until the order is placed. It is then
+  // sent with the order and attached to the order email (never stored on the server).
+  const handleScreenshotUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
     setError("");
-    setUploading(true);
-    try {
-      const formData = new FormData();
-      formData.append("file", file);
-      const res = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
-      });
-      const data = await res.json().catch(() => null);
-      if (!res.ok) {
-        setError(
-          data?.error ||
-            (res.status === 413 ? "Screenshot is too large (max 4 MB)." : "Screenshot upload failed.")
-        );
-      } else {
-        setScreenshotUrl(data.url);
-      }
-    } catch {
-      setError("Failed to upload screenshot.");
-    } finally {
-      setUploading(false);
-      e.target.value = "";
+    if (!file.type.startsWith("image/")) {
+      setError("Please attach an image (PNG, JPG, WEBP or GIF).");
+      return;
     }
+    if (file.size > 4 * 1024 * 1024) {
+      setError("Screenshot is too large (max 4 MB).");
+      return;
+    }
+    if (screenshotUrl) URL.revokeObjectURL(screenshotUrl);
+    setScreenshotFile(file);
+    setScreenshotUrl(URL.createObjectURL(file));
+  };
+
+  const removeScreenshot = () => {
+    if (screenshotUrl) URL.revokeObjectURL(screenshotUrl);
+    setScreenshotFile(null);
+    setScreenshotUrl(null);
   };
 
   const handleSubmitOrder = async (e: React.FormEvent) => {
@@ -107,26 +103,37 @@ export function CheckoutClient({ settings }: { settings: SiteSettingsData }) {
 
     setSubmitting(true);
     try {
-      const res = await fetch("/api/orders", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      const formData = new FormData();
+      formData.append(
+        "order",
+        JSON.stringify({
           username: player.username,
           edition: player.edition,
           transactionId: transactionId.trim(),
-          screenshotUrl,
           items: cart.map((item) => ({
             itemId: item.id,
             quantity: item.quantity,
           })),
-        }),
+        })
+      );
+      if (screenshotFile) formData.append("screenshot", screenshotFile);
+
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        body: formData,
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => null);
       if (!res.ok) {
-        setError(data?.error || "Could not submit your order.");
+        setError(
+          data?.error ||
+            (res.status === 413
+              ? "Screenshot is too large (max 4 MB)."
+              : "Could not submit your order.")
+        );
         return;
       }
       setCompletedOrder(data.order);
+      removeScreenshot();
       clearCart();
     } catch {
       setError("Network error while submitting order. Please try again.");
@@ -618,13 +625,13 @@ export function CheckoutClient({ settings }: { settings: SiteSettingsData }) {
                               Screenshot attached
                             </div>
                             <div className="text-ink-600">
-                              Ready to send with order
+                              Will be emailed with your order
                             </div>
                           </div>
                         </div>
                         <button
                           type="button"
-                          onClick={() => setScreenshotUrl(null)}
+                          onClick={removeScreenshot}
                           className="rounded-lg p-1.5 text-ink-600 transition hover:bg-tint-100 hover:text-ink-900"
                         >
                           <X className="h-4 w-4" />

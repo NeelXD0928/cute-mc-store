@@ -65,7 +65,8 @@ export async function sendOrderNotificationEmails(
   order: OrderEmailPayload,
   settings: SiteSettings,
   recipients: string[],
-  siteUrl?: string
+  siteUrl?: string,
+  screenshot?: { filename: string; content: Buffer; contentType: string } | null
 ): Promise<{ sent: boolean; error?: string }> {
   const cleanRecipients = recipients
     .map((r) => r.trim())
@@ -168,7 +169,11 @@ export async function sendOrderNotificationEmails(
           </table>
 
           ${
-            screenshotLink
+            screenshot
+              ? `<h2 style="margin:20px 0 10px;font-size:15px;color:#4a1838;">Payment Screenshot</h2>
+                <p style="margin:0 0 10px;font-size:13px;color:#8f5277;">Attached to this email as <strong>${escapeHtml(screenshot.filename)}</strong>.</p>
+                <img src="cid:payment-screenshot" alt="Payment screenshot" style="max-width:100%;border:1px solid #fbcfe8;border-radius:10px;" />`
+              : screenshotLink
               ? `<p style="margin:16px 0 0;font-size:13px;color:#8f5277;">
                   Payment Screenshot: <a href="${escapeHtml(screenshotLink)}" style="color:#db2777;font-weight:700;">View screenshot</a> (also in CPanel Orders Manager).
                 </p>`
@@ -189,6 +194,16 @@ export async function sendOrderNotificationEmails(
       to: cleanRecipients.join(", "),
       subject: `[${settings.siteName}] New Order ${order.orderCode} - ${order.username} (${formatMoney(order.totalAmount, order.currencySymbol)})`,
       html,
+      attachments: screenshot
+        ? [
+            {
+              filename: screenshot.filename,
+              content: screenshot.content,
+              contentType: screenshot.contentType,
+              cid: "payment-screenshot",
+            },
+          ]
+        : undefined,
     });
     return { sent: true };
   } catch (err) {
